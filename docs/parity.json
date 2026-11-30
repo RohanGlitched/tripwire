@@ -1,0 +1,30 @@
+{
+  "pd_parity_max_abs_qpos_diff_2s": 1.1657341758564144e-15,
+  "walk_speed_unitree_loop": 0.47348784760577756,
+  "walk_speed_tripwire_unitree_contacts": 0.47348784760577756,
+  "walk_speed_tripwire_sole_contacts": 0.47348784760577756,
+  "push_upright_fraction": {
+    "100": {
+      "unitree": 1.0,
+      "sole": 1.0
+    },
+    "150": {
+      "unitree": 1.0,
+      "sole": 1.0
+    },
+    "200": {
+      "unitree": 0.6,
+      "sole": 0.6
+    },
+    "250": {
+      "unitree": 0.1,
+      "sole": 0.1
+    },
+    "300": {
+      "unitree": 0.1,
+      "sole": 0.1
+    }
+  },
+  "push_protocol": "0.2 s horizontal shove at the pelvis at t=3 s, 10 evenly spaced directions",
+  "seconds": 55.7
+}

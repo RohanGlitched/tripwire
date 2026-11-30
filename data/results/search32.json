@@ -1,0 +1,617 @@
+{
+ "name": "search32",
+ "n": 120,
+ "fall_rate": 0.26875,
+ "by_tier": {
+  "flat": 0.125,
+  "no_board": 0.0792,
+  "open": 0.4167,
+  "single": 0.4957
+ },
+ "solved_any": 0.48333333333333334,
+ "solved_8of8": 0.125,
+ "probe_rollouts_per_scenario": 128.0,
+ "seconds": 625.2,
+ "per_scenario": [
+  {
+   "id": "test-no_board-0000",
+   "tier": "no_board",
+   "fall_rate": 0.625
+  },
+  {
+   "id": "test-flat-0001",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0002",
+   "tier": "single",
+   "fall_rate": 0.875
+  },
+  {
+   "id": "test-single-0003",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0004",
+   "tier": "open",
+   "fall_rate": 0.5
+  },
+  {
+   "id": "test-flat-0005",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0006",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0007",
+   "tier": "flat",
+   "fall_rate": 0.625
+  },
+  {
+   "id": "test-no_board-0008",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0009",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0010",
+   "tier": "open",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-no_board-0011",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0012",
+   "tier": "single",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-single-0013",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0014",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0015",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0016",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0017",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0018",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-open-0019",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0020",
+   "tier": "open",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-single-0021",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-flat-0022",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0023",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0024",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0025",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-open-0026",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0027",
+   "tier": "single",
+   "fall_rate": 0.875
+  },
+  {
+   "id": "test-no_board-0028",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0029",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0030",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-flat-0031",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-open-0032",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0033",
+   "tier": "open",
+   "fall_rate": 0.875
+  },
+  {
+   "id": "test-single-0034",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-flat-0035",
+   "tier": "flat",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-flat-0036",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0037",
+   "tier": "single",
+   "fall_rate": 0.875
+  },
+  {
+   "id": "test-flat-0038",
+   "tier": "flat",
+   "fall_rate": 0.375
+  },
+  {
+   "id": "test-flat-0039",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-flat-0040",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0041",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0042",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0043",
+   "tier": "single",
+   "fall_rate": 0.75
+  },
+  {
+   "id": "test-flat-0044",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-open-0045",
+   "tier": "open",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-no_board-0046",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0047",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0048",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-flat-0049",
+   "tier": "flat",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-open-0050",
+   "tier": "open",
+   "fall_rate": 0.875
+  },
+  {
+   "id": "test-open-0051",
+   "tier": "open",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-no_board-0052",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0053",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-no_board-0054",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0055",
+   "tier": "no_board",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-open-0056",
+   "tier": "open",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-no_board-0057",
+   "tier": "no_board",
+   "fall_rate": 0.375
+  },
+  {
+   "id": "test-single-0058",
+   "tier": "single",
+   "fall_rate": 0.875
+  },
+  {
+   "id": "test-open-0059",
+   "tier": "open",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-no_board-0060",
+   "tier": "no_board",
+   "fall_rate": 0.75
+  },
+  {
+   "id": "test-open-0061",
+   "tier": "open",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-no_board-0062",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0063",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0064",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0065",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0066",
+   "tier": "open",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-flat-0067",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0068",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-no_board-0069",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0070",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0071",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0072",
+   "tier": "open",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-flat-0073",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0074",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0075",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0076",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0077",
+   "tier": "open",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-no_board-0078",
+   "tier": "no_board",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-open-0079",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0080",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0081",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0082",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0083",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0084",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0085",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0086",
+   "tier": "flat",
+   "fall_rate": 0.375
+  },
+  {
+   "id": "test-no_board-0087",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0088",
+   "tier": "single",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-single-0089",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-open-0090",
+   "tier": "open",
+   "fall_rate": 0.875
+  },
+  {
+   "id": "test-open-0091",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0092",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0093",
+   "tier": "flat",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-single-0094",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0095",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-flat-0096",
+   "tier": "flat",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-single-0097",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-single-0098",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0099",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0100",
+   "tier": "flat",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-no_board-0101",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0102",
+   "tier": "open",
+   "fall_rate": 0.875
+  },
+  {
+   "id": "test-flat-0103",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-open-0104",
+   "tier": "open",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-single-0105",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0106",
+   "tier": "no_board",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-flat-0107",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-no_board-0108",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0109",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0110",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0111",
+   "tier": "single",
+   "fall_rate": 1.0
+  },
+  {
+   "id": "test-no_board-0112",
+   "tier": "no_board",
+   "fall_rate": 0.125
+  },
+  {
+   "id": "test-no_board-0113",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0114",
+   "tier": "flat",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-single-0115",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0116",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0117",
+   "tier": "single",
+   "fall_rate": 0.75
+  },
+  {
+   "id": "test-open-0118",
+   "tier": "open",
+   "fall_rate": 0.25
+  },
+  {
+   "id": "test-single-0119",
+   "tier": "single",
+   "fall_rate": 0.0
+  }
+ ]
+}

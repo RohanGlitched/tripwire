@@ -1,0 +1,83 @@
+# Tripwire: async multi-turn GRPO with Halo. A Qwen3-4B red-teamer learns to lay out everyday objects that trip
+# Unitree's G1 walking policy, graded by MuJoCo rollouts on hidden seeds.
+#
+# One node, 8 GPUs: vLLM on GPUs 6-7, the trainer on 0-5. The environment runs on CPU in Ray actors.
+#   pip install -e /path/to/tripwire && git -C /path/to/halo apply /path/to/tripwire/scripts/halo/registry.patch
+#   CUDA_VISIBLE_DEVICES=6,7 vllm serve Qwen/Qwen3-4B-Instruct-2507 --tensor-parallel-size 2 \
+#       --enable-auto-tool-choice --tool-call-parser hermes --return-tokens-as-token-ids --port 8000
+#   ray start --head   # with TRIPWIRE_WORKERS=0 (one rollout thread per actor; the actors are the parallelism)
+#   CUDA_VISIBLE_DEVICES=0,1,2,3,4,5 torchrun --nproc_per_node=6 scripts/training/grpo/environmental.py \
+#       /path/to/tripwire/configs/halo/qwen3-4b-tripwire-lora.yaml
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Environment ---
+environment_type: tripwire
+max_turns: 12                # footfalls, a few placements, up to 3 trials, submit
+rewards:
+  - source: environment      # objective = fall rate over 8 hidden rollouts; economy shaping adds up to 0.1
+environment_kwargs:
+  contact_model: sole        # closed soles: thin objects cannot slip between Unitree's four foot spheres
+  max_trials: 3              # probe runs the model may buy before it submits
+  economy_weight: 0.1        # bonus for tripping it with fewer objects than allowed
+  tool_error_penalty: 0.02   # an illegal placement (overlap, out of bounds, over the mass cap)
+  no_tool_use_penalty: 0.2
+  turn_overflow_penalty: 0.2 # never submitted: the layout is not graded either
+  max_tool_calls_per_turn: 4
+
+# --- Ray workers / rollout server ---
+rollout_actor_budget: 96     # each actor runs MuJoCo inline: ~0.4 s CPU per 6 s walk
+rollout_backend: vllm
+rollout_server_url: "http://localhost:8000"
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 2048
+rollout_thinking: false      # Qwen3-4B-Instruct-2507 has no reasoning block
+rollout_max_episode_tokens: 12288
+episode_timeout: 900
+
+# --- Dataset (scripts/build_dataset.py) ---
+dataset:
+- data/tripwire-v1
+test_size: 0.05
+prompt_field: prompt
+context_fields: [scenario]
+
+# --- GRPO ---
+num_generations: 8
+loss_type: dapo
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 4
+num_train_epochs: 2.0
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: checkpoints/tripwire-qwen3-4b-lora
+eval_strategy: steps
+eval_steps: 50
+save_steps: 50
+save_total_limit: 4
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: wandb
+log_completions: true
+save_completions: true
+num_completions_to_print: 2

@@ -1,0 +1,19 @@
+diff --git a/halo/environments/registry.py b/halo/environments/registry.py
+index ccf5bfb..74132d0 100644
+--- a/halo/environments/registry.py
++++ b/halo/environments/registry.py
+@@ -92,5 +92,14 @@ def _register_builtins():
+     register_environment("codeforces", lambda c: CodeContestsEnvironment(**{"output_comparison": "tokens", **c}))
+     register_environment("exam_qa", lambda c: ExamQAEnvironment(**c))
+ 
++    # Tripwire (github.com/RohanGlitched/tripwire): red-team a humanoid walking policy, graded in MuJoCo.
++    # Registered only where the tripwire package is installed, so actors and the probe build resolve it alike.
++    try:
++        from tripwire.halo_env import build_tripwire_environment
++    except ImportError:
++        pass
++    else:
++        register_environment("tripwire", lambda c: build_tripwire_environment(**c))
++
+ 
+ _register_builtins()

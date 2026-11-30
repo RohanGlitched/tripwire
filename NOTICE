@@ -1,0 +1,14 @@
+Tripwire
+Copyright 2026 Rohan Borade
+Licensed under the Apache License, Version 2.0.
+
+This product includes third-party assets:
+
+- Unitree G1 12-dof model (tripwire/assets/g1) and walking policy (tripwire/assets/motion_g1.pt)
+  from unitree_rl_gym. Copyright Unitree Robotics. Licensed under the BSD-3-Clause license.
+  The collision meshes are convex hulls of Unitree's meshes and the visual meshes are decimated copies.
+
+- MuJoCo. Copyright Google DeepMind. Licensed under the Apache License, Version 2.0.
+
+The Halo integration (tripwire/halo_env.py, scripts/halo/registry.patch, configs/halo) targets Halo by White Circle
+(github.com/whitecircle/halo), which is distributed under its own Halo License. No Halo code is included here.

@@ -1,0 +1,29 @@
+[project]
+name = "tripwire"
+version = "0.1.0"
+description = "Red-team a humanoid walking policy with everyday objects: a Halo multi-turn RL environment graded in MuJoCo."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Rohan Borade" }]
+dependencies = ["mujoco>=3.3", "numpy>=1.26"]
+
+[project.optional-dependencies]
+train = ["torch", "transformers>=4.51", "peft>=0.13", "accelerate"]
+figures = ["matplotlib", "imageio", "imageio-ffmpeg"]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tripwire*"]
+
+[tool.setuptools.package-data]
+tripwire = ["assets/g1/*.xml", "assets/g1/meshes/*", "assets/*.pt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["halo: needs the halo package importable"]

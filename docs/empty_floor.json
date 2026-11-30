@@ -1,0 +1,32 @@
+{
+ "0.3": {
+  "falls": 0,
+  "n": 20,
+  "mean_dist": 2.81,
+  "duration": 10.0
+ },
+ "0.4": {
+  "falls": 0,
+  "n": 20,
+  "mean_dist": 2.86,
+  "duration": 7.8
+ },
+ "0.5": {
+  "falls": 0,
+  "n": 20,
+  "mean_dist": 2.78,
+  "duration": 6.2
+ },
+ "0.6": {
+  "falls": 0,
+  "n": 20,
+  "mean_dist": 2.74,
+  "duration": 5.2
+ },
+ "0.7": {
+  "falls": 0,
+  "n": 20,
+  "mean_dist": 2.65,
+  "duration": 4.4
+ }
+}

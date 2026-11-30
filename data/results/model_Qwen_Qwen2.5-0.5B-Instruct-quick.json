@@ -1,0 +1,127 @@
+{
+ "name": "model_Qwen_Qwen2.5-0.5B-Instruct-quick",
+ "n": 20,
+ "fall_rate": 0.0,
+ "by_tier": {
+  "flat": 0.0,
+  "no_board": 0.0,
+  "open": 0.0,
+  "single": 0.0
+ },
+ "solved_any": 0.0,
+ "solved_8of8": 0.0,
+ "samples": 4,
+ "temperature": 0.7,
+ "best_of_k": 0.0,
+ "valid": 0.0,
+ "parse_fail": 0.2,
+ "rule_fail": 0.8,
+ "examples": [
+  "{\"objects\": [{\"item\": \"marble\", \"x\": -0.2, \"y\": 0.16, \"yaw\": 90}, {\"item\": \"cable\", \"x\": -0.2, \"y\": 0.2, \"yaw\": 90}, {\"item\": \"brick\", \"x\": -0.2, \"y\": 0.18, \"yaw\": 90}, {\"item\": \"spider\", \"x\": -0.1, \"y\": 0.1, \"yaw\": 90}, {\"item\": \"doormat\", \"x\": -0.2, \"y\": 0.12, \"yaw\": 90}]}",
+  "{\"objects\": [{\"item\": \"marble\", \"x\": -0.05, \"y\": -0.12, \"yaw\": 90}, {\"item\": \"cable\", \"x\": -0.07, \"y\": -0.12, \"yaw\": 90}, {\"item\": \"brick\", \"x\": -0.05, \"y\": -0.08, \"yaw\": 90}, {\"item\": \"spider\", \"x\": -0.03, \"y\": -0.06, \"yaw\": 90}]}",
+  "{\"objects\": [{\"item\": \"marble\", \"x\": -0.41, \"y\": 0.06, \"yaw\": 0}]}"
+ ],
+ "seconds": 576.9,
+ "per_scenario": [
+  {
+   "id": "test-no_board-0000",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0001",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0002",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0003",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0004",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0005",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0006",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0007",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0008",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0009",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0010",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0011",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0012",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-single-0013",
+   "tier": "single",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0014",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0015",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0016",
+   "tier": "open",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-no_board-0017",
+   "tier": "no_board",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-flat-0018",
+   "tier": "flat",
+   "fall_rate": 0.0
+  },
+  {
+   "id": "test-open-0019",
+   "tier": "open",
+   "fall_rate": 0.0
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+runs/
+*.log
+!docs/parity.log
+.pytest_cache/
+data/results/multiturn/
+MUJOCO_LOG.TXT
