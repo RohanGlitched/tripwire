@@ -253,6 +253,7 @@ class Rollout:
     cause: str | None = None  # last object touched in the 1.5 s before the fall
     footfalls: list = field(default_factory=list)  # (t, side, x, y)
     min_tilt: float = -1.0
+    unstable: bool = False  # MuJoCo hit a NaN/huge acceleration and reset itself: the walk is void, never a fall
 
 
 def _part(name: str) -> str:
@@ -320,6 +321,7 @@ def rollout(placements, seed: int = 0, speed: float = 0.5, duration: float = 6.0
     footfalls = []
     foot_down = {b: True for b in W.feet}
     steps = int(round(duration / CONTROL_DT))
+    unstable = False
     pelvis = W.pelvis
     heading = np.array([math.cos(yaw0), math.sin(yaw0)])
     for k in range(steps):
@@ -329,6 +331,9 @@ def rollout(placements, seed: int = 0, speed: float = 0.5, duration: float = 6.0
         else:
             d.xfrc_applied[pelvis, :2] = 0
         mujoco.mj_step(m, d, DECIMATION)
+        if d.warning[mujoco.mjtWarning.mjWARN_BADQACC].number:
+            unstable = True
+            break
 
         ph = t % GAIT_PERIOD / GAIT_PERIOD
         obs[0:3] = d.qvel[3:6] * ANG_VEL_SCALE
@@ -395,12 +400,14 @@ def rollout(placements, seed: int = 0, speed: float = 0.5, duration: float = 6.0
             moved[label] = round(float(np.linalg.norm(d.qpos[s.qadr:s.qadr + 2] - p0)), 3)
         else:
             moved[label] = 0.0
+    if unstable:  # MuJoCo reset the state mid-step: nothing after this point is physics
+        fell_at, fall_xy, stepped, touches = None, None, set(), {}
     cause = None
     if fell_at is not None and last_touch is not None and fell_at - last_touch[0] <= 1.5:
         cause = last_touch[1]
     return Rollout(fell_at is not None, fell_at and round(fell_at, 2), fall_xy, round(dist, 3),
                    round((k + 1) * CONTROL_DT, 2), touches, sorted(stepped), moved, cause, footfalls,
-                   round(float(min_tilt), 3))
+                   round(float(min_tilt), 3), unstable)
 
 
 def _set_pose(W: World, s: Slot, x: float, y: float, yaw_deg: float):

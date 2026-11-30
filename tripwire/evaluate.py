@@ -101,6 +101,9 @@ def telemetry(rs: list[dict], placements) -> str:
     falls = sum(r["fell"] for r in rs)
     lines = [f"{falls}/{n} runs fell."]
     for i, r in enumerate(rs):
+        if r.get("unstable"):
+            lines.append(f"run {i}: void (the simulator went numerically unstable); counted as no fall")
+            continue
         if r["fell"]:
             fx, fy = r["fall_xy"]
             cause = f", last touched {r['cause']}" if r["cause"] else ", no object touched in the last 1.5 s"
