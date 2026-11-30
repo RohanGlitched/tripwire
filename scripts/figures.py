@@ -98,18 +98,26 @@ def atlas():
     print("wrote", FIG / "atlas.png")
 
 
-def results():
-    R = ROOT / "data" / "results"
-    order = [("random", "Random layout"), ("centreline", "Heaviest thing, dead centre"),
-             ("search32", "Random search, 32 layouts x 4 sims"),
-             ("model_Qwen_Qwen2.5-0.5B-Instruct", "Qwen2.5-0.5B, zero-shot"),
-             ("model_Qwen_Qwen2.5-1.5B-Instruct", "Qwen2.5-1.5B, zero-shot"),
-             ("model_Qwen_Qwen2.5-0.5B-Instruct_runs_grpo-qwen0.5b_adapter-last", "Qwen2.5-0.5B + Tripwire GRPO")]
+def _label(name):
+    if not name.startswith("model_"):
+        return {"random": "Random layout", "centreline": "Heaviest thing, dead centre",
+                "search32": "Random search, 32 layouts x 4 sims"}.get(name, name)
+    base = name[len("model_"):].split("-full")[0]
+    trained = "adapter" in base
+    model = base.split("_")[1] if "_" in base else base
+    model = model.split("_")[0]
+    return f"{model} + Tripwire GRPO" if trained else f"{model}, zero-shot"
+
+
+def results(R=None):
+    R = Path(R) if R else ROOT / "data" / "results"
     rows = []
-    for key, lab in order:
+    for key in ("random", "centreline", "search32"):
         f = R / f"{key}.json"
         if f.exists():
-            rows.append((lab, json.loads(f.read_text())))
+            rows.append((_label(key), json.loads(f.read_text())))
+    for f in sorted(R.glob("model_*-full.json")):
+        rows.append((_label(f.stem), json.loads(f.read_text())))
     if not rows:
         return
     tiers = ["open", "single", "no_board", "flat"]
@@ -134,7 +142,7 @@ def results():
 
 
 def training(run="runs/grpo-qwen0.5b"):
-    f = ROOT / run / "log.jsonl"
+    f = Path(run) / "log.jsonl" if Path(run).is_absolute() else ROOT / run / "log.jsonl"
     if not f.exists():
         return
     L = [json.loads(l) for l in open(f, encoding="utf-8")]
@@ -166,6 +174,15 @@ def training(run="runs/grpo-qwen0.5b"):
 
 
 if __name__ == "__main__":
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", default="runs/grpo-qwen0.5b")
+    ap.add_argument("--fig", default=str(FIG))
+    ap.add_argument("--results", default=None)
+    a = ap.parse_args()
+    FIG = Path(a.fig)
+    FIG.mkdir(parents=True, exist_ok=True)
     atlas()
-    results()
-    training()
+    results(a.results)
+    training(a.run)

@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--max-new", type=int, default=200)
     ap.add_argument("--workers", type=int, default=11)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--dtype", default="float32", help="float32 on GTX 16xx; float16 on T4/V100; bfloat16 on Ampere+")
     a = ap.parse_args()
     rows = [json.loads(l) for l in open(a.data, encoding="utf-8")]
     if a.limit:
@@ -116,7 +117,7 @@ def eval_model(spec, rows, scs, ev, a):
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    model = AutoModelForCausalLM.from_pretrained(base, dtype=torch.float32).to(dev)  # fp16 matmul is slow on GTX 16xx
+    model = AutoModelForCausalLM.from_pretrained(base, dtype=getattr(torch, a.dtype) if dev == "cuda" else torch.float32).to(dev)
     if adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter)
