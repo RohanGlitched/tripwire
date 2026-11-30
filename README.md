@@ -72,7 +72,10 @@ Mean fall rate over the 120 test scenarios, 8 hidden walks each (`scripts/eval_a
 | Qwen2.5-0.5B-Instruct, zero-shot (20 scenarios) | 0.0% | | | | |
 
 The small model's zero-shot answers are all invalid: objects behind the start line, items that are not in the
-catalogue. That is the starting point for RL. **Training is in progress**; this table will gain the trained rows.
+catalogue. That is the starting point for RL. No model has been trained on Tripwire yet: a first GRPO run on a 4 GB
+laptop GPU (GTX 1650, which has no fast fp16) managed 5 steps in 25 minutes, so training waits for competition
+compute. `scripts/kaggle/run_all.sh` is the one-command run for a free T4 notebook (zero-shot check, GRPO, full
+before/after evaluation), and `configs/halo/` is the multi-turn run for Halo.
 
 ## Is the simulator the real robot?
 
